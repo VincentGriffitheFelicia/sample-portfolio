@@ -1,0 +1,354 @@
+/* Variables and base */
+:root {
+    --bg: #0f1724;
+    --card: #0b1220;
+    --muted: #9aa4b2;
+    --accent: #2dd4bf;
+    --accent-2: #60a5fa;
+    --text: #e6eef6;
+    --radius: 12px;
+    --container-width: 1100px;
+    --gap: 1.25rem;
+}
+
+* {
+    box-sizing: border-box;
+}
+html,
+body {
+    height: 100%;
+}
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(180deg, #071024 0%, #071428 60%);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+    padding-bottom: 3rem;
+}
+
+/* Layout */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 1.25rem;
+}
+
+/* Header */
+.site-header {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+}
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap);
+}
+.site-title {
+    margin: 0;
+    font-size: 1.25rem;
+}
+.site-title a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Nav */
+.main-nav {
+    display: flex;
+    align-items: center;
+}
+.nav-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    padding: 0.35rem 0.6rem;
+    border-radius: 8px;
+}
+.nav-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 0.75rem;
+}
+.nav-list a {
+    display: inline-block;
+    padding: 0.5rem 0.6rem;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 160ms ease;
+}
+.nav-list a:hover,
+.nav-list a:focus {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.02);
+    outline: none;
+}
+
+/* Main sections */
+.section {
+    padding: 2rem 0;
+}
+.about .lead,
+.projects .lead,
+.skills .lead,
+.contact .lead {
+    color: var(--muted);
+    margin-top: -0.25rem;
+}
+
+/* Projects grid */
+.projects-grid {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+.project-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0));
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.project-figure {
+    margin: 0;
+}
+.project-figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.project-body {
+    padding: 1rem;
+}
+.project-meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+/* Skills */
+.skills-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1rem;
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-top: 0.5rem;
+    color: var(--muted);
+}
+
+/* Contact form */
+.contact-form {
+    margin-top: 1rem;
+    max-width: 720px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0));
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+.form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.75rem;
+}
+.form-row label {
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+    color: var(--muted);
+}
+.form-row input,
+.form-row textarea {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    color: var(--text);
+    resize: vertical;
+}
+.form-row input:focus,
+.form-row textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 4px 20px rgba(45, 212, 191, 0.06);
+}
+
+/* Actions */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+button[type='submit'] {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #04202a;
+    font-weight: 600;
+    padding: 0.6rem 0.9rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+}
+button[type='submit']:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(37, 99, 235, 0.08);
+}
+
+/* Footer */
+.site-footer {
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 1rem 0 2rem;
+    text-align: center;
+}
+
+/* Project filter controls */
+.projects-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* Accessible visually-hidden helper */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Styled select (project filter) */
+#project-filter {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: rgba(255, 255, 255, 0.02);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    min-width: 180px;
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 120ms ease;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23e6eef6'><path d='M5 7l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 0.6rem center;
+    background-size: 0.9rem;
+}
+
+/* Ensure dropdown options match the dark theme and remain readable */
+#project-filter option {
+    background-color: var(--card);
+    color: var(--text);
+}
+
+/* Hover/selected option states */
+#project-filter option:hover,
+#project-filter option:checked {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--text);
+}
+
+/* Focus / hover states */
+#project-filter:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+#project-filter:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(45, 212, 191, 0.06);
+}
+
+/* For some browsers (IE/Edge) ensure text remains visible */
+#project-filter::-ms-expand {
+    filter: invert(1);
+}
+
+/* Responsive: make filter full width on small screens */
+@media (max-width: 640px) {
+    .projects-controls {
+        justify-content: flex-start;
+    }
+    #project-filter {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* Small label (if you make label visible later) */
+.projects-controls label {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-right: 0.35rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .skills-list {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+@media (max-width: 640px) {
+    .header-inner {
+        padding: 0.25rem 0.25rem;
+    }
+    .nav-toggle {
+        display: inline-block;
+    }
+    .nav-list {
+        position: absolute;
+        right: 1rem;
+        top: 64px;
+        flex-direction: column;
+        background: var(--card);
+        padding: 0.5rem;
+        border-radius: 10px;
+        display: none;
+        min-width: 180px;
+    }
+    .nav-list.open {
+        display: flex;
+    }
+    .nav-list a {
+        padding: 0.5rem 0.75rem;
+    }
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+    .container {
+        padding: 0.75rem;
+    }
+}
+
+/* Accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>My Portfolio</title>
+        <meta
+            name="description"
+            content="Portfolio of a software developer showcasing projects, skills, and contact information. Built with semantic HTML and accessible forms."
+        />
+        <meta
+            name="keywords"
+            content="portfolio, developer, software engineer, projects, skills, contact"
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header class="site-header" role="banner">
+            <div class="container header-inner">
+                <h1 class="site-title"><a href="#home">My Portfolio</a></h1>
+                <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-menu">
+                        Menu
+                    </button>
+                    <ul id="primary-menu" class="nav-list">
+                        <li><a href="#about-me">About</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main id="home" class="site-main" role="main">
+            <section id="about-me" class="about section container" aria-labelledby="about-heading">
+                <h2 id="about-heading">About Me</h2>
+                <p>
+                    I am a dedicated software developer with experience building user-centered web
+                    applications. I enjoy solving problems with clean, maintainable code and
+                    collaborating on teams that value accessibility, performance, and scalable
+                    design. My work spans front-end and back-end technologies, with an emphasis on
+                    delivering reliable, well-tested solutions.
+                </p>
+            </section>
+
+            <section
+                id="projects"
+                class="projects section container"
+                aria-labelledby="projects-heading"
+            >
+                <h2 id="projects-heading">Projects</h2>
+                <p class="lead">
+                    Selected projects demonstrating design, implementation, and deployment skills.
+                </p>
+
+                <!-- Projects filter (accessible) -->
+                <div class="projects-controls" aria-label="Filter projects">
+                    <label for="project-filter" class="visually-hidden"
+                        >Filter projects by category</label
+                    >
+                    <select id="project-filter" name="project-filter" aria-controls="projects-grid">
+                        <option value="all">All</option>
+                        <option value="web">Web App</option>
+                        <option value="api">API Service</option>
+                        <option value="fullstack">Full-stack</option>
+                    </select>
+                </div>
+
+                <div class="projects-grid" id="projects-grid" role="list">
+                    <article class="project-card" role="listitem" data-category="web">
+                        <figure class="project-figure">
+                            <img
+                                src="https://via.placeholder.com/600x360?text=Project+1"
+                                alt="Screenshot of project one"
+                            />
+                            <figcaption>Project One — Web App</figcaption>
+                        </figure>
+                        <div class="project-body">
+                            <h3>Project One</h3>
+                            <p>
+                                Placeholder description: A modern single-page application
+                                demonstrating responsive UI, client-side routing, and state
+                                management.
+                            </p>
+                            <p class="project-meta">Tech: HTML, CSS, JavaScript</p>
+                        </div>
+                    </article>
+
+                    <article class="project-card" role="listitem" data-category="api">
+                        <figure class="project-figure">
+                            <img
+                                src="https://via.placeholder.com/600x360?text=Project+2"
+                                alt="Screenshot of project two"
+                            />
+                            <figcaption>Project Two — API Service</figcaption>
+                        </figure>
+                        <div class="project-body">
+                            <h3>Project Two</h3>
+                            <p>
+                                Placeholder description: RESTful API with authentication, data
+                                validation, and automated tests designed for reliability and
+                                performance.
+                            </p>
+                            <p class="project-meta">Tech: Node.js, Express, PostgreSQL</p>
+                        </div>
+                    </article>
+
+                    <article class="project-card" role="listitem" data-category="fullstack">
+                        <figure class="project-figure">
+                            <img
+                                src="https://via.placeholder.com/600x360?text=Project+3"
+                                alt="Screenshot of project three"
+                            />
+                            <figcaption>Project Three — Full-stack</figcaption>
+                        </figure>
+                        <div class="project-body">
+                            <h3>Project Three</h3>
+                            <p>
+                                Placeholder description: Full-stack project integrating front-end
+                                SPA with back-end APIs, CI/CD pipeline, and deployment to cloud.
+                            </p>
+                            <p class="project-meta">Tech: React, Docker, CI/CD</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="skills" class="skills section container" aria-labelledby="skills-heading">
+                <h2 id="skills-heading">Skills</h2>
+                <p class="lead">
+                    Common skills and tools typically shown in a developer portfolio.
+                </p>
+                <ul class="skills-list">
+                    <li>HTML5 & semantic markup</li>
+                    <li>CSS3 — responsive design, Flexbox, Grid</li>
+                    <li>JavaScript (ES6+) & TypeScript</li>
+                    <li>Front-end frameworks (React, Vue or Angular)</li>
+                    <li>Back-end (Node.js, Express, .NET, or similar)</li>
+                    <li>Databases (Postgres, MySQL, MongoDB)</li>
+                    <li>Version control (Git & GitHub)</li>
+                    <li>Testing (unit, integration, e2e)</li>
+                    <li>CI/CD and containerization (Docker, GitHub Actions)</li>
+                    <li>Accessibility & performance optimization</li>
+                </ul>
+            </section>
+
+            <section
+                id="contact"
+                class="contact section container"
+                aria-labelledby="contact-heading"
+            >
+                <h2 id="contact-heading">Contact</h2>
+                <p class="lead">Get in touch — use the form below or email me directly.</p>
+
+                <form
+                    class="contact-form"
+                    action="#"
+                    method="post"
+                    novalidate
+                    aria-label="Contact form"
+                >
+                    <div class="form-row">
+                        <label for="name">Name</label>
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            required
+                            placeholder="Your full name"
+                        />
+                    </div>
+
+                    <div class="form-row">
+                        <label for="email">Email</label>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            required
+                            placeholder="you@example.com"
+                        />
+                    </div>
+
+                    <div class="form-row">
+                        <label for="subject">Subject</label>
+                        <input
+                            id="subject"
+                            name="subject"
+                            type="text"
+                            placeholder="Brief subject"
+                        />
+                    </div>
+
+                    <div class="form-row">
+                        <label for="message">Message</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="6"
+                            required
+                            placeholder="Tell me about your project or question"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit">Send Message</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+
+        <footer class="site-footer" role="contentinfo">
+            <div class="container">
+                <p>
+                    &copy; <span id="year"></span> Your Name. Built with semantic HTML & accessible
+                    design.
+                </p>
+                <p class="small">
+                    This page is optimized for SEO: meaningful headings, meta description,
+                    descriptive alt text, and accessible forms.
+                </p>
+            </div>
+        </footer>
+
+        <!-- load scripts from external file -->
+        <script src="scripts.js" defer></script>
+    </body>
+</html>
